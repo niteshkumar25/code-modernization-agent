@@ -1,0 +1,26 @@
+[
+  {
+    "name": "dedupe",
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.14560500002698973,
+    "runtime_after": 0.00016349999350495636
+  },
+  {
+    "name": "report_fmt",
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.6997358000080567,
+    "runtime_after": 0.03046169999288395
+  },
+  {
+    "name": "stats_legacy",
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.21256080002058297,
+    "runtime_after": 0.0006892000092193484
+  }
+]

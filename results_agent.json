@@ -1,0 +1,80 @@
+[
+  {
+    "name": "dedupe",
+    "requirements": [
+      {
+        "id": "REQ-1",
+        "issue": "Quadratic time complexity from nested loops; replace with a linear-time solution using collections.Counter or a set to detect duplicates."
+      },
+      {
+        "id": "REQ-2",
+        "issue": "`items[i] not in result` performs an O(n) membership check inside the inner loop, further degrading performance."
+      },
+      {
+        "id": "REQ-3",
+        "issue": "Using `for i in range(len(items))` with indexing is unpythonic; iterating directly over items or using enumerate improves readability and can avoid indexing errors."
+      },
+      {
+        "id": "REQ-4",
+        "issue": "No type hints and no proper benchmarking harness (e.g., timeit or `if __name__ == \"__main__\":` guard), reducing clarity and reproducibility of performance measurements."
+      }
+    ],
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.08094529999652877,
+    "runtime_after": 0.0001951000012923032
+  },
+  {
+    "name": "report_fmt",
+    "requirements": [
+      {
+        "id": "REQ-1",
+        "issue": "String concatenation inside the loop (`out = out + line + \"\\n\"`) creates many intermediate strings; using a list and `\"\\n\".join()` is more efficient."
+      },
+      {
+        "id": "REQ-2",
+        "issue": "Old %-formatting (`\"%-10s %5d %10.2f\" % ...`) is less readable and slower than modern f-strings or `str.format`."
+      },
+      {
+        "id": "REQ-3",
+        "issue": "Building the report line\u2011by\u2011line with manual indexing (`r[0]`, `r[1]`, `r[2]`) reduces clarity; a `dataclass` or namedtuple would provide named fields and improve maintainability."
+      },
+      {
+        "id": "REQ-4",
+        "issue": "No type hints are provided; adding annotations (e.g., `def format_report(rows: List[Tuple[str, int, float]]) -> str:`) helps static analysis and modern codebases."
+      }
+    ],
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.5972485000093002,
+    "runtime_after": 0.04416250000940636
+  },
+  {
+    "name": "stats_legacy",
+    "requirements": [
+      {
+        "id": "REQ-1",
+        "issue": "The `mean` function uses a manual loop to sum values instead of the built\u2011in `sum` (or `math.fsum` for better precision), causing unnecessary Python\u2011level overhead."
+      },
+      {
+        "id": "REQ-2",
+        "issue": "The `median` implementation uses a bubble sort (O(n\u00b2)) to order the data, which is extremely slow for large inputs; using `sorted(values)` or `statistics.median` would be far more efficient."
+      },
+      {
+        "id": "REQ-3",
+        "issue": "`stdev` recomputes the mean with a separate pass and then iterates again to calculate variance, resulting in two full traversals; a single\u2011pass algorithm or the standard library `statistics.pstdev` would improve performance and numerical stability."
+      },
+      {
+        "id": "REQ-4",
+        "issue": "All functions assume `values` is non\u2011empty; calling them with an empty iterable raises a `ZeroDivisionError`. Adding explicit input validation or returning `None`/raising a clearer exception would make the code more robust."
+      }
+    ],
+    "feedback": "",
+    "tries": 1,
+    "passed": true,
+    "runtime_before": 0.1654586999793537,
+    "runtime_after": 0.0014448000001721084
+  }
+]
